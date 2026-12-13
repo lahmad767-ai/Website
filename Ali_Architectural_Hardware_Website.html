@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Hardware | Precision Door, Cabinet & Commercial Systems</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0F1115',
+                            900: '#16191F',
+                            800: '#1F242D',
+                            700: '#2E3440',
+                        },
+                        brass: {
+                            300: '#DFC592',
+                            400: '#CFA86E',
+                            500: '#B88B4A',
+                            600: '#9A7034',
+                        },
+                        stone: {
+                            50: '#F9F9F8',
+                            100: '#F2F1EE',
+                            200: '#E5E3DD',
+                            300: '#D1CEC5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-charcoal-900 font-sans antialiased selection:bg-brass-500 selection:text-white">
+
+    <!-- Top Trade Announcement Bar -->
+    <div class="bg-charcoal-950 text-stone-300 text-xs py-2 px-4 border-b border-charcoal-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 text-brass-400 font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ANSI/BHMA Grade 1 Certified
+                </span>
+                <span class="hidden md:inline text-charcoal-700">|</span>
+                <span class="hidden md:inline">Trade & Architect Accounts: Next-Day Specification Submittals</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+18005550194" class="hover:text-white transition flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3 h-3 text-brass-400"></i> (800) 555-0194
+                </a>
+                <span class="text-charcoal-700">|</span>
+                <a href="#consultation" class="hover:text-brass-400 transition font-medium">Trade Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 bg-charcoal-900 rounded-lg flex items-center justify-center border border-charcoal-700 group-hover:border-brass-500 transition">
+                        <svg class="w-6 h-6 text-brass-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 3h16v18H4z" stroke-opacity="0.4"/>
+                            <path d="M9 3v18M15 3v18M4 12h16"/>
+                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-charcoal-900 block leading-none">ALI HARDWARE</span>
+                        <span class="text-[10px] font-semibold tracking-[0.22em] text-brass-600 uppercase block mt-1">Architectural Systems</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-charcoal-700">
+                    <button onclick="filterAndScroll('Door Hardware')" class="hover:text-brass-600 transition py-2">Door Hardware</button>
+                    <button onclick="filterAndScroll('Cabinet Hardware')" class="hover:text-brass-600 transition py-2">Cabinet Hardware</button>
+                    <button onclick="filterAndScroll('Glass & Shower')" class="hover:text-brass-600 transition py-2">Glass & Shower</button>
+                    <button onclick="filterAndScroll('Sliding Systems')" class="hover:text-brass-600 transition py-2">Sliding Systems</button>
+                    <button onclick="filterAndScroll('Commercial')" class="hover:text-brass-600 transition py-2">Commercial</button>
+                    <a href="#services" class="hover:text-brass-600 transition py-2">About & Services</a>
+                    <a href="#consultation" class="hover:text-brass-600 transition py-2">Contact</a>
+                </nav>
+
+                <!-- Search Bar & Quote Cart Trigger -->
+                <div class="flex items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative hidden sm:block w-48 md:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-charcoal-700/60 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="globalSearch" 
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search SKU, finish, hardware..." 
+                            class="w-full pl-9 pr-3 py-2 text-sm bg-stone-100 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brass-500/40 focus:border-brass-500 focus:bg-white transition"
+                        >
+                    </div>
+
+                    <!-- Quote / Inquiry Cart Button -->
+                    <button 
+                        onclick="toggleQuoteDrawer(true)" 
+                        class="relative inline-flex items-center gap-2 bg-charcoal-900 hover:bg-charcoal-800 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition shadow-sm"
+                        aria-label="Open Quote Cart"
+                    >
+                        <i data-lucide="clipboard-list" class="w-4 h-4 text-brass-400"></i>
+                        <span class="hidden md:inline">Quote List</span>
+                        <span id="quoteBadge" class="bg-brass-500 text-charcoal-950 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        onclick="toggleMobileMenu()" 
+                        class="xl:hidden p-2.5 rounded-lg border border-stone-200 text-charcoal-800 hover:bg-stone-100 transition"
+                        aria-label="Toggle Menu"
+                    >
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+            <div class="sm:hidden pb-2">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-charcoal-700/60 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search SKU or product..." 
+                        class="w-full pl-9 pr-3 py-2.5 text-sm bg-stone-100 border border-stone-200 rounded-lg focus:outline-none focus:border-brass-500"
+                    >
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+                <button onclick="filterAndScroll('Door Hardware'); toggleMobileMenu()" class="text-left p-2.5 rounded-lg hover:bg-stone-100">Door Hardware</button>
+                <button onclick="filterAndScroll('Cabinet Hardware'); toggleMobileMenu()" class="text-left p-2.5 rounded-lg hover:bg-stone-100">Cabinet Hardware</button>
+                <button onclick="filterAndScroll('Glass & Shower'); toggleMobileMenu()" class="text-left p-2.5 rounded-lg hover:bg-stone-100">Glass & Shower</button>
+                <button onclick="filterAndScroll('Sliding Systems'); toggleMobileMenu()" class="text-left p-2.5 rounded-lg hover:bg-stone-100">Sliding Systems</button>
+                <button onclick="filterAndScroll('Commercial'); toggleMobileMenu()" class="text-left p-2.5 rounded-lg hover:bg-stone-100">Commercial</button>
+                <a href="#services" onclick="toggleMobileMenu()" class="p-2.5 rounded-lg hover:bg-stone-100">About & Services</a>
+                <a href="#consultation" onclick="toggleMobileMenu()" class="p-2.5 rounded-lg hover:bg-stone-100 col-span-2 text-brass-600 font-semibold">Contact & Specification Desk</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Full-Width Architectural Hero Banner -->
+    <section class="relative bg-charcoal-950 text-white overflow-hidden">
+        <!-- Background Architectural Image with Dark Gradient Overlay -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" 
+                onerror="this.src='https://placehold.co/1920x900/16191F/CFA86E?text=Ali+Architectural+Hardware'"
+                alt="Modern architectural interior with precision matte black and brass door hardware" 
+                class="w-full h-full object-cover object-center opacity-40"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950 via-charcoal-950/90 to-charcoal-950/40"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal-800/90 border border-brass-500/30 text-brass-300 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brass-400"></span>
+                    2026 Architectural Specification Series
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                    Precision Hardware for <span class="text-brass-400">Modern Architecture.</span>
+                </h1>
+                <p class="text-stone-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                    Engineered solid-brass mortise locks, concealed European hinges, heavy-duty sliding tracks, and UL-listed commercial exit systems crafted for architects, builders, and custom interiors.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#catalog" class="inline-flex items-center justify-center gap-2 bg-brass-500 hover:bg-brass-400 text-charcoal-950 font-bold px-7 py-4 rounded-xl transition shadow-lg shadow-brass-500/20">
+                        Explore Catalog
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#consultation" class="inline-flex items-center justify-center gap-2 bg-charcoal-800/90 hover:bg-charcoal-700 text-white border border-charcoal-700 font-semibold px-7 py-4 rounded-xl transition">
+                        Request a Quote
+                    </a>
+                </div>
+
+                <!-- Key Architectural Metrics -->
+                <div class="grid grid-cols-3 gap-6 pt-12 mt-12 border-t border-charcoal-800">
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-bold text-white">14,500+</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">In-Stock Architectural SKUs</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-bold text-brass-400">Grade 1</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">ANSI / BHMA Certified</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-bold text-white">24-Hr</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">CAD & Submittal Turnaround</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Featured Product Categories Grid -->
+    <section id="categories" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Product Divisions</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Architectural Hardware Systems</h2>
+            </div>
+            <p class="text-charcoal-700 text-sm sm:text-base max-w-md">
+                Select a division below to filter our catalog by specification class, material grade, and application.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Category 1: Door Hardware -->
+            <button onclick="filterAndScroll('Door Hardware')" class="group text-left bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brass-400 transition-all duration-300 flex flex-col">
+                <div class="h-44 overflow-hidden bg-charcoal-900 relative">
+                    <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/1F242D/DFC592?text=Door+Hardware'" alt="Door Hardware" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                    <div class="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-2 rounded-lg text-brass-400">
+                        <i data-lucide="door-closed" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal-900 group-hover:text-brass-600 transition">Door Hardware</h3>
+                        <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Mortise locksets, tubular levers, flush pulls, and solid brass deadbolts.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brass-600 mt-4">
+                        Browse Division <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </button>
+
+            <!-- Category 2: Cabinet Hardware -->
+            <button onclick="filterAndScroll('Cabinet Hardware')" class="group text-left bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brass-400 transition-all duration-300 flex flex-col">
+                <div class="h-44 overflow-hidden bg-charcoal-900 relative">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/1F242D/DFC592?text=Cabinet+Hardware'" alt="Cabinet Hardware" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                    <div class="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-2 rounded-lg text-brass-400">
+                        <i data-lucide="grip-horizontal" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal-900 group-hover:text-brass-600 transition">Cabinet Hardware</h3>
+                        <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Knurled bar pulls, edge tab profiles, solid T-knobs, and soft-close slides.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brass-600 mt-4">
+                        Browse Division <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </button>
+
+            <!-- Category 3: Glass & Shower -->
+            <button onclick="filterAndScroll('Glass & Shower')" class="group text-left bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brass-400 transition-all duration-300 flex flex-col">
+                <div class="h-44 overflow-hidden bg-charcoal-900 relative">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/1F242D/DFC592?text=Glass+%26+Shower'" alt="Glass & Shower" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                    <div class="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-2 rounded-lg text-brass-400">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal-900 group-hover:text-brass-600 transition">Glass & Shower</h3>
+                        <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Frameless glass-to-wall hinges, U-channels, standoff pins, and ladder pulls.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brass-600 mt-4">
+                        Browse Division <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </button>
+
+            <!-- Category 4: Sliding Systems -->
+            <button onclick="filterAndScroll('Sliding Systems')" class="group text-left bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brass-400 transition-all duration-300 flex flex-col">
+                <div class="h-44 overflow-hidden bg-charcoal-900 relative">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/1F242D/DFC592?text=Sliding+Systems'" alt="Sliding Systems" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                    <div class="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-2 rounded-lg text-brass-400">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal-900 group-hover:text-brass-600 transition">Sliding Systems</h3>
+                        <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Concealed pocket door tracks, architectural barn rollers, and soft-open dampers.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brass-600 mt-4">
+                        Browse Division <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </button>
+
+            <!-- Category 5: Commercial -->
+            <button onclick="filterAndScroll('Commercial')" class="group text-left bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brass-400 transition-all duration-300 flex flex-col">
+                <div class="h-44 overflow-hidden bg-charcoal-900 relative">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/1F242D/DFC592?text=Commercial+Hardware'" alt="Commercial Hardware" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                    <div class="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-2 rounded-lg text-brass-400">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-charcoal-900 group-hover:text-brass-600 transition">Commercial</h3>
+                        <p class="text-xs text-charcoal-700 mt-1.5 leading-relaxed">Fire-rated exit devices, hydraulic door closers, and electric strikes.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brass-600 mt-4">
+                        Browse Division <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. Featured Products Showcase -->
+    <section id="catalog" class="py-16 sm:py-24 bg-stone-100 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Specification Catalog</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Featured Architectural Products</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div id="filterTabs" class="flex flex-wrap gap-2">
+                    <button data-filter="All" onclick="setProductFilter('All')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-900 text-white transition">All Products</button>
+                    <button data-filter="Commercial Locks" onclick="setProductFilter('Commercial Locks')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition">Commercial Locks</button>
+                    <button data-filter="Architectural Pulls" onclick="setProductFilter('Architectural Pulls')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition">Architectural Pulls</button>
+                    <button data-filter="Concealed Hinges" onclick="setProductFilter('Concealed Hinges')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition">Concealed Hinges</button>
+                    <button data-filter="Barn & Sliding Tracks" onclick="setProductFilter('Barn & Sliding Tracks')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition">Barn & Sliding Tracks</button>
+                </div>
+            </div>
+
+            <!-- Active Division / Search Banner -->
+            <div id="activeFilterNotice" class="hidden mb-6 bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-center justify-between text-sm">
+                <span id="activeFilterText" class="text-charcoal-800 font-medium"></span>
+                <button onclick="resetFilters()" class="text-brass-600 hover:text-brass-500 font-semibold text-xs uppercase tracking-wider">Reset Filters</button>
+            </div>
+
+            <!-- Product Grid Container -->
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamically rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Trade & Architectural Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-charcoal-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Architectural & Contractor Support</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">End-to-End Division 08 & 10 Specification Services</h2>
+                <p class="text-stone-300 mt-4 text-sm sm:text-base leading-relaxed">
+                    From early schematic design to final job-site delivery, Ali Hardware’s AHC-certified consultants streamline complex door schedules, keying hierarchies, and custom PVD finish matching.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-charcoal-800/80 border border-charcoal-700 rounded-2xl p-6 hover:border-brass-500/60 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-brass-400 mb-5">
+                        <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Specification Writing</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed">
+                        Complete CSI Division 08 hardware schedules, fire-code compliance audits, and ADA clearance verification prepared by certified Architectural Hardware Consultants.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-charcoal-800/80 border border-charcoal-700 rounded-2xl p-6 hover:border-brass-500/60 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-brass-400 mb-5">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Custom PVD Finishes</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed">
+                        In-house physical vapor deposition (PVD) and living unlacquered brass patinas matched seamlessly across door levers, hinges, cabinet pulls, and bath hardware.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-charcoal-800/80 border border-charcoal-700 rounded-2xl p-6 hover:border-brass-500/60 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-brass-400 mb-5">
+                        <i data-lucide="key-round" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Master Keying</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed">
+                        Multi-level Grand Master and Restricted Keyway cylinder pinning, complete with stamped key charts and factory-sealed construction core programs.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-charcoal-800/80 border border-charcoal-700 rounded-2xl p-6 hover:border-brass-500/60 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brass-500/15 border border-brass-500/30 flex items-center justify-center text-brass-400 mb-5">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Bulk Contractor Pricing</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed">
+                        Tiered volume trade discounts, door-by-door labeled jobsite packaging, and dedicated account logistics for commercial and multi-family builds.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact / Project Consultation Form -->
+    <section id="consultation" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left Info Panel -->
+            <div class="lg:col-span-5 bg-charcoal-950 text-white p-8 sm:p-12 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Specification & Quote Desk</span>
+                    <h2 class="font-display text-3xl font-bold mt-2">Start a Project Consultation</h2>
+                    <p class="text-stone-300 text-sm mt-4 leading-relaxed">
+                        Upload your door schedule notes or request finish samples. Our architectural specialists respond within one business day with itemized trade pricing.
+                    </p>
+
+                    <div class="space-y-5 mt-8 pt-8 border-t border-charcoal-800 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brass-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-white">Flagship Trade Showroom</p>
+                                <p class="text-stone-400">420 Industrial Parkway, Suite 200<br>Chicago, IL 60607</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <i data-lucide="clock" class="w-5 h-5 text-brass-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-white">Specification Desk Hours</p>
+                                <p class="text-stone-400">Mon – Fri: 7:30 AM – 6:00 PM CST<br>Sat: 9:00 AM – 2:00 PM (By Appointment)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <i data-lucide="mail" class="w-5 h-5 text-brass-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="font-semibold text-white">Direct Submittals</p>
+                                <p class="text-stone-400">specs@alihardware.net</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-charcoal-800 flex items-center gap-3 text-xs text-stone-400">
+                    <i data-lucide="award" class="w-5 h-5 text-brass-400 shrink-0"></i>
+                    <span>Proud Member of DHI (Door and Hardware Institute)</span>
+                </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="lg:col-span-7 p-8 sm:p-12">
+                <form id="consultationForm" onsubmit="submitConsultation(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Full Name *</label>
+                            <input type="text" required placeholder="Elena Vance" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-brass-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Company / Firm *</label>
+                            <input type="text" required placeholder="Vance Studio Architecture" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-brass-500 focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Work Email *</label>
+                            <input type="email" required placeholder="elena@vancestudio.com" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-brass-500 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Project Type</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-brass-500 focus:bg-white transition">
+                                <option>Commercial / Hospitality</option>
+                                <option>Custom Luxury Residential</option>
+                                <option>Multi-Family Development</option>
+                                <option>Finish Sample Box Request</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Project Scope & Hardware Notes *</label>
+                        <textarea id="consultationNotes" rows="4" required placeholder="Describe door quantities, preferred finishes (e.g., Satin Brass, Matte Black), or paste your Quote List items..." class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-brass-500 focus:bg-white transition"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                        <label class="inline-flex items-center gap-2 text-xs text-charcoal-700 cursor-pointer">
+                            <input type="checkbox" checked class="rounded border-stone-300 text-brass-600 focus:ring-brass-500">
+                            Include complimentary architectural finish swatch kit
+                        </label>
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 bg-charcoal-900 hover:bg-brass-600 text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-md">
+                            Submit Specification Request
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Inline Confirmation Message Box (Replaces alert) -->
+                    <div id="formSuccessBanner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold">Specification Request Received</p>
+                            <p class="text-xs text-emerald-800 mt-0.5">Reference #HZ-8841 has been assigned to an AHC specialist. Expect a formal quote & PDF tear sheets within 24 hours.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Footer -->
+    <footer class="bg-charcoal-950 text-stone-400 border-t border-charcoal-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-charcoal-800">
+                
+                <!-- Brand & Certifications -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-charcoal-900 rounded-lg flex items-center justify-center border border-brass-500/40">
+                            <span class="font-display font-extrabold text-brass-400 text-lg">A</span>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white tracking-tight">ALI HARDWARE</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Architectural door hardware, precision concealed hinges, and commercial security systems engineered to withstand high-cycle commercial and luxury residential environments.
+                    </p>
+                    <!-- Compliance Badges -->
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-900 border border-charcoal-700 text-xs font-semibold text-stone-200">ANSI / BHMA A156</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-900 border border-charcoal-700 text-xs font-semibold text-stone-200">UL 10C 3-Hr Fire Rated</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-900 border border-charcoal-700 text-xs font-semibold text-stone-200">ADA Compliant</span>
+                    </div>
+                </div>
+
+                <!-- Product Divisions -->
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Divisions</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="filterAndScroll('Door Hardware')" class="hover:text-brass-400 transition">Mortise & Tubular Locks</button></li>
+                        <li><button onclick="filterAndScroll('Cabinet Hardware')" class="hover:text-brass-400 transition">Architectural Cabinet Pulls</button></li>
+                        <li><button onclick="filterAndScroll('Glass & Shower')" class="hover:text-brass-400 transition">Frameless Shower Systems</button></li>
+                        <li><button onclick="filterAndScroll('Sliding Systems')" class="hover:text-brass-400 transition">Sliding & Pocket Tracks</button></li>
+                        <li><button onclick="filterAndScroll('Commercial')" class="hover:text-brass-400 transition">Commercial Exit & Closers</button></li>
+                    </ul>
+                </div>
+
+                <!-- Trade Resources -->
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Trade Resources</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="hover:text-brass-400 transition">CSI 3-Part Specifications</a></li>
+                        <li><a href="#services" class="hover:text-brass-400 transition">CAD & Revit BIM Library</a></li>
+                        <li><a href="#services" class="hover:text-brass-400 transition">Master Keying Request</a></li>
+                        <li><a href="#consultation" class="hover:text-brass-400 transition">Order Finish Sample Box</a></li>
+                        <li><a href="#consultation" class="hover:text-brass-400 transition">Contractor Credit Application</a></li>
+                    </ul>
+                </div>
+
+                <!-- Showroom -->
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Showroom</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>420 Industrial Pkwy, Ste 200</li>
+                        <li>Chicago, IL 60607</li>
+                        <li class="text-white font-medium pt-1">(800) 555-0194</li>
+                        <li class="text-brass-400">quotes@alihardware.net</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Ali Hardware Co. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#consultation" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#consultation" class="hover:text-white transition">Terms of Sale</a>
+                    <a href="#consultation" class="hover:text-white transition">Warranty & Care</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE SPECIFICATIONS MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 animate-fadeIn">
+            <div class="flex items-center justify-between px-6 py-4 bg-charcoal-900 text-white">
+                <div>
+                    <span id="modalSku" class="text-xs font-mono text-brass-400">SKU: HZ-0000</span>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg">Product Specification Sheet</h3>
+                </div>
+                <button onclick="closeSpecModal()" class="p-1.5 rounded-lg hover:bg-charcoal-800 text-stone-300 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    <img id="modalImage" src="" alt="Product Detail" class="w-full h-48 object-cover rounded-xl border border-stone-200 bg-stone-100">
+                    <div class="space-y-3">
+                        <span id="modalCategory" class="inline-block px-2.5 py-1 rounded-md bg-stone-100 text-charcoal-700 text-xs font-semibold">Category</span>
+                        <p id="modalDesc" class="text-sm text-charcoal-700 leading-relaxed"></p>
+                        <div class="pt-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-700 block mb-1">Selected Finish:</span>
+                            <span id="modalFinish" class="text-sm font-bold text-brass-600">Satin Brass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Specs Table -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal-900 mb-3">Technical & Dimensional Data</h4>
+                    <div id="modalSpecsTable" class="grid grid-cols-2 gap-2 text-xs">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-stone-200">
+                    <button onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold text-charcoal-700 hover:bg-stone-100 transition">
+                        Close Sheet
+                    </button>
+                    <button id="modalAddQuoteBtn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-charcoal-900 hover:bg-brass-600 text-white text-sm font-semibold transition">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Item to Quote List
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE QUOTE / INQUIRY CART DRAWER                               -->
+    <!-- ===================================================================== -->
+    <div id="quoteBackdrop" onclick="toggleQuoteDrawer(false)" class="fixed inset-0 z-50 bg-charcoal-950/60 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="quoteDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-stone-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-charcoal-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-brass-400"></i>
+                <div>
+                    <h3 class="font-display font-bold text-base">Project Quote Schedule</h3>
+                    <p class="text-xs text-stone-400">Add SKUs for trade & volume pricing</p>
+                </div>
+            </div>
+            <button onclick="toggleQuoteDrawer(false)" class="p-2 rounded-lg hover:bg-charcoal-800 text-stone-300 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Quote Items Container -->
+        <div id="quoteItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-6 bg-stone-50 border-t border-stone-200 space-y-3">
+            <div class="flex justify-between text-sm">
+                <span class="text-charcoal-700 font-medium">Total Line Items:</span>
+                <span id="drawerTotalQty" class="font-bold text-charcoal-900">0 Units</span>
+            </div>
+            <button onclick="transferQuoteToForm()" class="w-full py-3.5 px-5 rounded-xl bg-brass-500 hover:bg-brass-400 text-charcoal-950 font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+                Proceed to Quote Request
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="copyQuoteSchedule()" class="w-full py-2.5 px-4 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-charcoal-800 font-semibold text-xs transition flex items-center justify-center gap-2">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Schedule to Clipboard
+            </button>
+            <p id="copyFeedback" class="text-center text-xs text-emerald-600 font-semibold hidden">Schedule copied to clipboard!</p>
+        </div>
+    </aside>
+
+    <!-- Toast Notification for Adding Items -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-charcoal-900 text-white px-4 py-3 rounded-xl shadow-xl border border-brass-500/40 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brass-400"></i>
+        <span id="toastText" class="text-sm font-medium">Added to Quote List</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Architectural Hardware Product Dataset
+        const products = [
+            {
+                id: 'hz-101',
+                sku: 'HZ-ML8400',
+                name: 'Apex Grade 1 Architectural Mortise Lockset',
+                division: 'Door Hardware',
+                tab: 'Commercial Locks',
+                badge: 'ANSI/BHMA Grade 1',
+                image: 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80',
+                description: 'Heavy-gauge forged brass mortise lockset engineered for high-traffic commercial entries and luxury residences. Features anti-friction latchbolt and concealed thru-bolting.',
+                finishes: [
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Certification': 'ANSI/BHMA A156.13 Grade 1',
+                    'Fire Rating': 'UL Listed 3-Hour (A-Label)',
+                    'Door Thickness': '1-3/4" to 2-1/4" Standard',
+                    'Backset': '2-3/4" (70mm)',
+                    'Base Material': 'Solid Forged Brass',
+                    'Warranty': '10-Year Mechanical'
+                }
+            },
+            {
+                id: 'hz-102',
+                sku: 'HZ-AP320',
+                name: 'Monolith Solid Brass Knurled Appliance & Entry Pull',
+                division: 'Cabinet Hardware',
+                tab: 'Architectural Pulls',
+                badge: 'Solid Brass Bar',
+                image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+                description: 'Diamond-knurled solid brass architectural pull designed for integrated refrigeration panels, millwork cabinetry, and interior passage doors.',
+                finishes: [
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Center-to-Center': '12" / 18" / 24" Options',
+                    'Bar Diameter': '3/4" (19mm) Solid Stock',
+                    'Projection': '1-3/4" ADA Compliant',
+                    'Mounting': 'Back-to-Back or Thru-Bolt',
+                    'Base Material': 'C36000 Architectural Brass',
+                    'Finish Coating': 'PVD Scratch-Resistant'
+                }
+            },
+            {
+                id: 'hz-103',
+                sku: 'HZ-CH950',
+                name: 'Tectus 3D Concealed Architectural Door Hinge',
+                division: 'Door Hardware',
+                tab: 'Concealed Hinges',
+                badge: '3D Adjustable',
+                image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                description: 'Completely invisible mortised hinge system for flush-to-wall frameless doors. Supports up to 265 lbs per pair with 3-axis micro-adjustment.',
+                finishes: [
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Load Capacity': '265 lbs (120 kg) per Pair',
+                    'Opening Angle': 'Full 180 Degrees',
+                    'Adjustability': '±3mm Height / ±2mm Side / ±1mm Depth',
+                    'Bearings': 'Maintenance-Free Slide Bearings',
+                    'Fire Rating': 'UL 90-Minute Certified',
+                    'Min Door Thickness': '1-3/4" (44mm)'
+                }
+            },
+            {
+                id: 'hz-104',
+                sku: 'HZ-SL710',
+                name: 'Vanguard Soft-Close Architectural Barn & Pocket Track',
+                division: 'Sliding Systems',
+                tab: 'Barn & Sliding Tracks',
+                badge: '330 lb Capacity',
+                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+                description: 'Precision extruded anodized aluminum track paired with precision ball-bearing nylon rollers and dual-direction hydraulic soft-close dampeners.',
+                finishes: [
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Max Door Weight': '330 lbs (150 kg)',
+                    'Track Lengths': '78", 96", 120" Field-Cuttable',
+                    'Dampening': 'Dual Hydraulic Soft-Open/Close',
+                    'Wheel Material': 'Precision Delrin Ball Bearing',
+                    'Cycle Testing': '100,000+ Cycles Tested',
+                    'Application': 'Wood or Aluminum Frame Doors'
+                }
+            },
+            {
+                id: 'hz-105',
+                sku: 'HZ-CL500',
+                name: 'Sentinel Rim Exit Panic Bar & Trim Device',
+                division: 'Commercial',
+                tab: 'Commercial Locks',
+                badge: 'UL Panic Listed',
+                image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+                description: 'Heavy-duty architectural touchbar exit device engineered for commercial offices, schools, and assembly spaces requiring rapid egress.',
+                finishes: [
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' },
+                    { name: 'Satin Brass', hex: '#CFA86E' }
+                ],
+                specs: {
+                    'Certification': 'ANSI A156.3 Grade 1 / UL 305',
+                    'Chassis Material': '304 Stainless Steel',
+                    'Door Width': '36" or 48" Field Sizeable',
+                    'Dogging': 'Hex Key Mechanical Dogging',
+                    'Exterior Trim': 'Clutch Lever or Night Latch',
+                    'Handing': 'Non-Handed Reversible'
+                }
+            },
+            {
+                id: 'hz-106',
+                sku: 'HZ-GS410',
+                name: 'Aether 36" Glass-to-Glass Ladder Pull & Hinge Kit',
+                division: 'Glass & Shower',
+                tab: 'Architectural Pulls',
+                badge: '316 Marine Grade',
+                image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
+                description: 'Constructed from 316 marine-grade stainless steel for frameless heavy glass shower enclosures and commercial glass partitions.',
+                finishes: [
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Alloy Grade': '316 Marine-Grade Stainless',
+                    'Glass Thickness': '3/8" (10mm) to 1/2" (12mm)',
+                    'Pull Length': '36" Overall / 24" CTC',
+                    'Hinge Swing': '90° Inward & Outward Self-Centering',
+                    'Gaskets': 'Clear UV-Stabilized EPDM',
+                    'Corrosion Resistance': 'Salt-Spray Certified'
+                }
+            },
+            {
+                id: 'hz-107',
+                sku: 'HZ-CH210',
+                name: 'Helios Hydraulic Soft-Close Concealed Cup Hinge',
+                division: 'Cabinet Hardware',
+                tab: 'Concealed Hinges',
+                badge: '110° Integrated',
+                image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+                description: 'European 35mm concealed cabinet hinge featuring a 3-stage adjustable soft-close damper and clip-on cam mounting plate.',
+                finishes: [
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Satin Brass', hex: '#CFA86E' },
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' }
+                ],
+                specs: {
+                    'Cup Diameter': '35mm / 13mm Depth',
+                    'Opening Angle': '110 Degrees',
+                    'Overlay Type': 'Full Overlay / Half Overlay / Inset',
+                    'Damping': '3-Speed Adjustable Hydraulic',
+                    'Cycle Rating': '200,000 Cycles',
+                    'Plate Included': '4-Hole Cam Adjustable Plate'
+                }
+            },
+            {
+                id: 'hz-108',
+                sku: 'HZ-SL890',
+                name: 'Strata Heavy-Duty Exposed Stainless Barn Track',
+                division: 'Sliding Systems',
+                tab: 'Barn & Sliding Tracks',
+                badge: '400 lb Commercial',
+                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
+                description: 'Industrial-grade solid bar sliding track with anti-jump safety discs and precision sealed bearings for oversized architectural doors.',
+                finishes: [
+                    { name: 'Oil-Rubbed Bronze', hex: '#4A3728' },
+                    { name: 'Matte Black', hex: '#18181B' },
+                    { name: 'Brushed Stainless', hex: '#CBD5E1' },
+                    { name: 'Satin Brass', hex: '#CFA86E' }
+                ],
+                specs: {
+                    'Load Rating': '400 lbs (180 kg)',
+                    'Track Profile': '1-1/2" x 1/4" Solid Flat Bar',
+                    'Wheel Diameter': '3-1/8" CNC Machined Wheel',
+                    'Door Thickness': '1-3/8" to 2-1/4"',
+                    'Stops': 'Cushioned Spring End Stops',
+                    'Floor Guide': 'Concealed T-Slot Bottom Guide'
+                }
+            }
+        ];
+
+        // Application State
+        let activeTab = 'All';
+        let activeDivision = null;
+        let searchQuery = '';
+        let selectedFinishes = {}; // Map product.id -> finish name
+        let quoteCart = []; // Array of { id, sku, name, finish, qty }
+
+        // Initialize default finishes
+        products.forEach(p => {
+            selectedFinishes[p.id] = p.finishes[0].name;
+        });
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const notice = document.getElementById('activeFilterNotice');
+            const noticeText = document.getElementById('activeFilterText');
+
+            const filtered = products.filter(p => {
+                const matchesTab = activeTab === 'All' || p.tab === activeTab;
+                const matchesDivision = !activeDivision || p.division === activeDivision;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    p.name.toLowerCase().includes(q) || 
+                    p.sku.toLowerCase().includes(q) || 
+                    p.division.toLowerCase().includes(q) ||
+                    p.finishes.some(f => f.name.toLowerCase().includes(q));
+                return matchesTab && matchesDivision && matchesSearch;
+            });
+
+            // Show/hide filter banner
+            if (activeDivision || searchQuery) {
+                notice.classList.remove('hidden');
+                let parts = [];
+                if (activeDivision) parts.push(`Division: ${activeDivision}`);
+                if (searchQuery) parts.push(`Search: "${searchQuery}"`);
+                noticeText.textContent = `Showing ${filtered.length} product(s) filtered by ${parts.join(' • ')}`;
+            } else {
+                notice.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-12 text-center">
+                        <p class="font-display font-bold text-lg text-charcoal-900">No matching architectural hardware found</p>
+                        <p class="text-sm text-charcoal-700 mt-1">Try adjusting your finish search, SKU, or division filter.</p>
+                        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-semibold hover:bg-brass-600 transition">Clear All Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const currentFinish = selectedFinishes[product.id];
+                return `
+                    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <!-- Product Image -->
+                            <div class="relative h-52 bg-stone-200 overflow-hidden">
+                                <img src="${product.image}" onerror="this.src='https://placehold.co/600x450/1F242D/DFC592?text=${encodeURIComponent(product.sku)}'" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 backdrop-blur-xs text-brass-300 text-[11px] font-semibold">
+                                    ${product.badge}
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-white/95 text-charcoal-900 font-mono text-[11px] font-bold shadow-xs">
+                                    ${product.sku}
+                                </span>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brass-600">${product.division}</span>
+                                <h3 class="font-display font-bold text-base text-charcoal-900 mt-1 leading-snug line-clamp-2">${product.name}</h3>
+                                
+                                <!-- Finish Swatches -->
+                                <div class="mt-4">
+                                    <div class="flex items-center justify-between text-xs mb-2">
+                                        <span class="text-charcoal-700">Finish:</span>
+                                        <span class="font-semibold text-charcoal-900">${currentFinish}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        ${product.finishes.map(f => {
+                                            const isSelected = f.name === currentFinish;
+                                            return `
+                                                <button 
+                                                    type="button"
+                                                    onclick="selectFinish('${product.id}', '${f.name}')"
+                                                    title="${f.name}"
+                                                    style="background-color: ${f.hex};"
+                                                    class="w-6 h-6 rounded-full border border-stone-300 transition-transform ${isSelected ? 'ring-2 ring-offset-2 ring-brass-500 scale-110' : 'hover:scale-105'}"
+                                                    aria-label="Select ${f.name}"
+                                                ></button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                            <button 
+                                onclick="openSpecModal('${product.id}')" 
+                                class="flex-1 py-2.5 px-3 rounded-xl border border-stone-200 hover:border-charcoal-900 text-charcoal-800 text-xs font-semibold transition"
+                            >
+                                Specs
+                            </button>
+                            <button 
+                                onclick="addToQuote('${product.id}')" 
+                                class="flex-[1.6] py-2.5 px-3 rounded-xl bg-charcoal-900 hover:bg-brass-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                            >
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Quote
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Select Finish Swatch
+        function selectFinish(productId, finishName) {
+            selectedFinishes[productId] = finishName;
+            renderProducts();
+        }
+
+        // Filter Tabs
+        function setProductFilter(tabName) {
+            activeTab = tabName;
+            activeDivision = null;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === tabName) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-900 text-white transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition';
+                }
+            });
+            renderProducts();
+        }
+
+        // Filter by Division & Scroll to Catalog
+        function filterAndScroll(divisionName) {
+            activeDivision = divisionName;
+            activeTab = 'All';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = btn.dataset.filter === 'All'
+                    ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal-900 text-white transition'
+                    : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal-700 border border-stone-200 hover:border-brass-500 transition';
+            });
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Global Search
+        function handleSearch(val) {
+            searchQuery = val;
+            renderProducts();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            activeTab = 'All';
+            activeDivision = null;
+            searchQuery = '';
+            const searchInput = document.getElementById('globalSearch');
+            if (searchInput) searchInput.value = '';
+            setProductFilter('All');
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Specifications Modal Logic
+        function openSpecModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const currentFinish = selectedFinishes[product.id];
+            document.getElementById('modalSku').textContent = `SKU: ${product.sku}`;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalCategory').textContent = `${product.division} • ${product.tab}`;
+            document.getElementById('modalDesc').textContent = product.description;
+            document.getElementById('modalFinish').textContent = currentFinish;
+
+            const specsHtml = Object.entries(product.specs).map(([key, val]) => `
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                    <span class="text-[10px] uppercase tracking-wider text-charcoal-700 block">${key}</span>
+                    <span class="font-semibold text-charcoal-900 mt-0.5 block">${val}</span>
+                </div>
+            `).join('');
+            document.getElementById('modalSpecsTable').innerHTML = specsHtml;
+
+            const addBtn = document.getElementById('modalAddQuoteBtn');
+            addBtn.onclick = () => {
+                addToQuote(product.id);
+                closeSpecModal();
+            };
+
+            const modal = document.getElementById('specModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSpecModal() {
+            const modal = document.getElementById('specModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Quote Cart Drawer Logic
+        function toggleQuoteDrawer(open) {
+            const drawer = document.getElementById('quoteDrawer');
+            const backdrop = document.getElementById('quoteBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function addToQuote(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const finish = selectedFinishes[product.id];
+            const existing = quoteCart.find(item => item.id === productId && item.finish === finish);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                quoteCart.push({
+                    id: product.id,
+                    sku: product.sku,
+                    name: product.name,
+                    finish: finish,
+                    qty: 1
+                });
+            }
+
+            renderQuoteCart();
+            showToast(`Added ${product.sku} (${finish}) to Quote List`);
+        }
+
+        function updateQuoteQty(index, delta) {
+            quoteCart[index].qty += delta;
+            if (quoteCart[index].qty <= 0) {
+                quoteCart.splice(index, 1);
+            }
+            renderQuoteCart();
+        }
+
+        function removeQuoteItem(index) {
+            quoteCart.splice(index, 1);
+            renderQuoteCart();
+        }
+
+        function renderQuoteCart() {
+            const container = document.getElementById('quoteItemsContainer');
+            const badge = document.getElementById('quoteBadge');
+            const totalQtyEl = document.getElementById('drawerTotalQty');
+
+            const totalUnits = quoteCart.reduce((acc, item) => acc + item.qty, 0);
+            badge.textContent = totalUnits;
+            totalQtyEl.textContent = `${totalUnits} Unit${totalUnits === 1 ? '' : 's'}`;
+
+            if (quoteCart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-14 h-14 rounded-2xl bg-stone-100 flex items-center justify-center text-charcoal-700 mb-4">
+                            <i data-lucide="clipboard-list" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-display font-bold text-charcoal-900">Your Quote Schedule is Empty</p>
+                        <p class="text-xs text-charcoal-700 mt-1 max-w-xs">Select finishes and add hardware SKUs from the catalog to build an itemized specification quote.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = quoteCart.map((item, idx) => `
+                <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col gap-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono font-bold text-brass-600">${item.sku}</span>
+                            <h4 class="font-display font-bold text-sm text-charcoal-900 leading-snug">${item.name}</h4>
+                            <p class="text-xs text-charcoal-700 mt-0.5">Finish: <span class="font-semibold">${item.finish}</span></p>
+                        </div>
+                        <button onclick="removeQuoteItem(${idx})" class="text-stone-400 hover:text-red-600 p-1 transition" aria-label="Remove item">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-stone-200/80">
+                        <span class="text-xs text-charcoal-700">Schedule Qty:</span>
+                        <div class="inline-flex items-center rounded-lg border border-stone-300 bg-white">
+                            <button onclick="updateQuoteQty(${idx}, -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100 transition">-</button>
+                            <span class="px-3 py-1 text-xs font-bold border-x border-stone-200">${item.qty}</span>
+                            <button onclick="updateQuoteQty(${idx}, 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100 transition">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Transfer Quote List directly into Consultation Form Notes
+        function transferQuoteToForm() {
+            toggleQuoteDrawer(false);
+            const notesField = document.getElementById('consultationNotes');
+            if (quoteCart.length > 0) {
+                const lines = quoteCart.map(item => `• [${item.sku}] ${item.name} — Finish: ${item.finish} (Qty: ${item.qty})`);
+                notesField.value = `REQUEST FOR QUOTE SCHEDULE:\n${lines.join('\n')}\n\nAdditional Project Notes: `;
+            }
+            document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+            notesField.focus();
+        }
+
+        // Copy Schedule to Clipboard using execCommand fallback
+        function copyQuoteSchedule() {
+            if (quoteCart.length === 0) return;
+            const text = quoteCart.map(i => `${i.sku} | ${i.name} | Finish: ${i.finish} | Qty: ${i.qty}`).join('\n');
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 2500);
+        }
+
+        // Consultation Form Submission
+        function submitConsultation(e) {
+            e.preventDefault();
+            const banner = document.getElementById('formSuccessBanner');
+            banner.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // Toast Feedback
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderQuoteCart();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
